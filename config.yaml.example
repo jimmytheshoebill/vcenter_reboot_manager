@@ -1,0 +1,33 @@
+vcenter:
+  host: vcenter.example.com
+  username: administrator@vsphere.local
+  password: your_password_here
+  port: 443
+  ssl_verify: false  # Set to true in production with valid certs
+
+timeouts:
+  reboot_wait: 3600          # 60 minutes - max wait for host reboot
+  maintenance_mode: 1800      # 30 minutes - max wait for maintenance mode
+  vm_migration: 1800          # 30 minutes per VM
+  vm_shutdown: 300            # 5 minutes per VM for graceful shutdown (single-host clusters)
+  vm_power_on: 180            # 3 minutes per VM to power on (single-host clusters)
+  poll_interval: 30           # Seconds between status checks
+
+retry:
+  max_attempts: 3
+  backoff_multiplier: 2       # Exponential backoff
+
+database:
+  path: ./vcenter_reboot_jobs.db
+
+logging:
+  directory: ./logs           # Log files stored here
+  level: INFO                 # DEBUG, INFO, WARNING, ERROR
+  max_size_mb: 50             # Rotate after 50MB
+  backup_count: 5             # Keep 5 rotated logs
+
+redistribution:
+  enabled: true               # Enable post-reboot VM redistribution (non-vSAN only)
+  balance_threshold: 0.10     # 10% deviation triggers rebalancing
+  max_migrations_per_cluster: 25  # Safety limit on migrations
+  skip_vms_larger_than_gb: 1000   # Skip very large VMs (1TB+)

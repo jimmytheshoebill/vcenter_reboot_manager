@@ -1,0 +1,25 @@
+# Runtime files - NOT tracked in git
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Database and logs - local only
+*.db
+*.db-shm
+*.db-wal
+logs/
+*.log
+
+# Real config with credentials (use config.yaml.example as template)
+config.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
